@@ -1,0 +1,8 @@
+{
+  "name": "ArenaPass",
+  "description": "Live event discovery, presale waiting room queue, interactive venue seat map, timed checkout, and digital ticket wallet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

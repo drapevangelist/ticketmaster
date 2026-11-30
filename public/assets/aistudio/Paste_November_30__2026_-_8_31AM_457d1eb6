@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"tertiary":"#ffba20","surface-dim":"#121318","on-secondary":"#00363d","on-tertiary-container":"#fff6ee","on-primary":"#002b75","surface-container-high":"#292a2f","surface-variant":"#34343a","on-secondary-container":"#00616d","secondary-container":"#00e3fd","surface-container-low":"#1a1b21","surface-container-lowest":"#0d0e13","secondary":"#bdf4ff","on-primary-fixed-variant":"#003fa4","secondary-fixed-dim":"#00daf3","on-error-container":"#ffdad6","on-secondary-fixed-variant":"#004f58","outline":"#8c90a1","on-primary-container":"#f8f7ff","error-container":"#93000a","tertiary-fixed-dim":"#ffba20","inverse-surface":"#e3e1e9","on-background":"#e3e1e9","on-secondary-fixed":"#001f24","primary-container":"#0066ff","on-surface":"#e3e1e9","on-surface-variant":"#c2c6d8","tertiary-container":"#956a00","primary":"#b3c5ff","primary-fixed-dim":"#b3c5ff","on-tertiary-fixed":"#271900","surface-tint":"#b3c5ff","surface-bright":"#38393f","background":"#121318","inverse-primary":"#0054d6","on-tertiary":"#412d00","surface":"#121318","on-primary-fixed":"#001849","error":"#ffb4ab","secondary-fixed":"#9cf0ff","surface-container":"#1e1f25","primary-fixed":"#dae1ff","surface-container-highest":"#34343a","tertiary-fixed":"#ffdea8","outline-variant":"#424656","inverse-on-surface":"#2f3036","on-error":"#690005","on-tertiary-fixed-variant":"#5e4200"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"gutter-desktop":"1.5rem","gutter":"1rem","space-md":"1rem","space-xl":"2.5rem","margin":"1rem","space-sm":"0.5rem","space-lg":"1.5rem","margin-desktop":"2rem","space-xs":"0.25rem"},fontFamily:{"body-lg":["Inter"],"label-numeric":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"body-sm":["Inter"],"label-code":["Inter"],"headline-lg":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-md":["Inter"],"display-hero-mobile":["Plus Jakarta Sans"],"display-hero":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"]},fontSize:{"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-numeric":["20px",{"lineHeight":"24px","letterSpacing":"0.02em","fontWeight":"800"}],"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"label-code":["11px",{"lineHeight":"14px","letterSpacing":"0.08em","fontWeight":"600"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-md":["22px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"700"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"display-hero-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"800"}],"display-hero":["48px",{"lineHeight":"56px","letterSpacing":"-0.03em","fontWeight":"800"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.01em","fontWeight":"700"}]}}}};</script></head><body class="bg-surface text-on-surface font-body-md text-body-md min-h-screen"><header class="fixed top-0 left-0 right-0 z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.3)]"><div class="h-20 w-full px-margin-desktop flex items-center justify-between gap-space-lg"><div class="flex items-center gap-space-lg shrink-0"><div class="flex items-center gap-space-sm"><img alt="ArenaPass Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCqYm-swMc3_biKXuVeH04reFdZNnxSZ3h4D6ednfOsVEZSj5lZSJvAwzZp4_fJfH_YJ3onfSma9EoMPJg6MgzlamsTiV33bAz7ygln55-Y-A3CvFVC_6ccNaOA8z2YvJ9oJVKknlWK_zOJF-22EVTH7DZVMyEkGIhtWh5A20INkzy21UhVGSc1v3syMwQkPUQZMJUQ_xqcV4o_m0lpe0glvmU0KMQqX6Z6vW6ZxeM"/><span class="font-headline-md text-headline-md tracking-tight text-on-surface">ArenaPass</span></div><div class="h-6 w-px bg-outline-variant/40 hidden xl:block"></div><button class="hidden xl:flex items-center gap-space-xs text-on-surface-variant hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-secondary-fixed-dim text-lg">location_on</span><span class="font-body-md text-body-md font-medium">Los Angeles, CA · Crypto.com Arena &amp; nearby</span><span class="material-symbols-outlined text-sm">expand_more</span></button></div><div class="flex-1 max-w-xl hidden md:block"><div class="relative flex items-center"><span class="material-symbols-outlined absolute left-space-md text-outline pointer-events-none">search</span><input class="w-full h-11 pl-11 pr-16 bg-surface-container-low text-on-surface placeholder:text-outline rounded-lg focus:outline-none focus:ring-1 focus:ring-primary font-body-md text-body-md" placeholder="Search artists, teams, venues, or events..." type="text"/><div class="absolute right-space-sm flex items-center"><kbd class="px-space-xs py-0.5 bg-surface-container-high rounded text-on-surface-variant font-label-code text-label-code border border-outline-variant/30">⌘K</kbd></div></div></div><nav class="hidden 2xl:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary-container rounded-lg"><a aria-current="page" class="px-space-md py-space-sm transition-colors font-body-md bg-primary-container text-on-primary-container rounded-lg" data-path="explore-events" href="#">Explore Events</a><a class="px-space-md py-space-sm text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" data-path="concerts" href="#">Concerts</a><a class="px-space-md py-space-sm text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" data-path="sports" href="#">Sports</a><a class="px-space-md py-space-sm text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" data-path="comedy-theater" href="#">Comedy &amp; Theater</a><a class="px-space-md py-space-sm text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" data-path="vip-experiences" href="#">VIP Experiences</a><a class="px-space-md py-space-sm text-on-surface-variant hover:text-on-surface transition-colors font-body-md text-body-md" data-path="sell-resale" href="#">Sell &amp; Resale</a></nav><div class="flex items-center gap-space-md shrink-0"><button class="flex items-center gap-space-sm px-space-md h-11 bg-surface-container-high hover:bg-surface-container-highest text-on-surface rounded-lg transition-colors" type="button"><span class="material-symbols-outlined text-secondary-fixed-dim text-lg">confirmation_number</span><span class="font-body-md text-body-md font-semibold hidden sm:inline">My Tickets</span><span class="px-1.5 py-0.5 bg-primary-container text-on-primary-container font-label-code text-label-code rounded-full">2</span></button><button class="p-space-sm text-on-surface-variant hover:text-on-surface relative transition-colors rounded-lg" type="button"><span class="material-symbols-outlined text-xl">notifications</span><span class="absolute top-2 right-2 w-2 h-2 bg-secondary-fixed-dim rounded-full ring-2 ring-surface-container-lowest"></span></button><div class="flex items-center pl-space-xs"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-2 ring-primary-container/60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnWzuwNtlpa-V7WHpCJ1spqhpsDOhq8pr0M7twotVb1ueirGSfMErfzqhAt9h2pxeuNJiLxo00ZDF6SAnvuDwg6_hdmz-wyBS7PXlfc1HHCDUQr5B0sjP9sCxOvIpEtW0z8SOgrQXfCsRljYUWm_GdBkd3-Ol66n-0HiRBqA-eoLPEsuN2oagAWCMu45Wa41OKD3-vi6becGVAVlz9Y5xa5uZhJZmOOnipxBeqWA"/></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-20rem)]"><div class="flex flex-col w-full">
+<!-- Dynamic Subheader Live Ticker -->
+<div class="w-full bg-surface-container-lowest px-margin-desktop py-space-sm flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-xs bg-primary-container/10 px-2.5 py-1 rounded-full">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed-dim animate-ping"></span>
+<span class="font-label-code text-label-code text-secondary">LIVE DEMAND SPIKE</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant hidden lg:inline">
+        Crypto.com Arena Presale Doors are live · <span class="text-on-surface font-medium">18,410 fans queuing</span> across 6 major stadium drops.
+      </p>
+</div>
+<div class="flex items-center gap-space-lg text-on-surface-variant font-label-code text-label-code">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-secondary-fixed-dim">verified</span> Instant Turnstile Barcode</span>
+<span class="hidden sm:flex items-center gap-1"><span class="material-symbols-outlined text-sm text-tertiary">lock_clock</span> 10-Min Seat Reservation Hold</span>
+</div>
+</div>
+<!-- Primary Discovery Container -->
+<div class="w-full px-margin-desktop py-space-lg flex flex-col gap-space-lg">
+<!-- Top Controls: Horizontal Filter Deck -->
+<div class="flex flex-col gap-space-md bg-surface-container-low p-space-md rounded-xl shadow-md">
+<div class="flex flex-col xl:flex-row xl:items-center justify-between gap-space-md">
+<!-- Category Filter Pills -->
+<div class="flex items-center gap-space-xs overflow-x-auto pb-1 xl:pb-0 scrollbar-none">
+<button class="px-space-md py-space-xs rounded-full bg-primary-container text-on-primary-container font-headline-sm text-body-md transition-all shadow-sm shrink-0" type="button">
+            All Events
+          </button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface font-body-md text-body-md transition-colors shrink-0" type="button">
+            Concerts
+          </button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface font-body-md text-body-md transition-colors shrink-0" type="button">
+            Sports
+          </button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface font-body-md text-body-md transition-colors shrink-0" type="button">
+            Comedy &amp; Theater
+          </button>
+<button class="px-space-md py-space-xs rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface-variant hover:text-on-surface font-body-md text-body-md transition-colors shrink-0" type="button">
+            Festivals
+          </button>
+<button class="px-space-md py-space-xs rounded-full bg-tertiary/15 hover:bg-tertiary/25 text-tertiary-fixed font-headline-sm text-body-md transition-colors flex items-center gap-1 shrink-0" type="button">
+<span class="material-symbols-outlined text-sm">stars</span> VIP Only
+          </button>
+</div>
+<!-- Quick Dates & Active Sort Dropdown -->
+<div class="flex flex-wrap items-center gap-space-sm justify-between xl:justify-end shrink-0">
+<div class="flex items-center bg-surface-container-lowest p-1 rounded-lg">
+<button class="px-space-sm py-1 rounded bg-surface-container text-on-surface font-body-sm text-body-sm" type="button">
+              This Weekend
+            </button>
+<button class="px-space-sm py-1 rounded text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm transition-colors" type="button">
+              Next 30 Days
+            </button>
+<button class="px-space-sm py-1 rounded text-secondary-fixed-dim hover:text-on-surface font-body-sm text-body-sm transition-colors flex items-center gap-1" type="button">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim"></span> Presales Active
+            </button>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-container-high px-space-md py-space-xs rounded-lg cursor-pointer">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Sort:</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Trending First</span>
+<span class="material-symbols-outlined text-sm text-outline">keyboard_arrow_down</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Active Grid Layout: Left Cards (8-Col) + Right Sticky Queue Modal Preview (4-Col) -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+<!-- Event Feed (8 Columns) -->
+<div class="xl:col-span-8 flex flex-col gap-space-lg">
+<!-- Live Presale Flash Banner -->
+<div class="relative overflow-hidden bg-gradient-to-r from-primary-container via-surface-container-high to-surface-container-lowest p-space-md rounded-xl shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div class="relative z-10 flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-surface-container-lowest flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-2xl">sensors</span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary font-label-code text-label-code">PRIORITY QUEUE ACTIVE</span>
+<span class="text-on-surface-variant font-label-code text-label-code">Crypto.com Arena Floor Access</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-0.5">The Weeknd: After Hours Til Dawn Tour</h2>
+</div>
+</div>
+<button class="relative z-10 px-space-md py-space-sm bg-secondary-fixed-dim hover:bg-secondary text-on-secondary rounded-lg font-headline-sm text-headline-sm transition-all shadow-md shrink-0 flex items-center justify-center gap-space-xs" id="openQueueModalBtn" type="button">
+<span class="material-symbols-outlined text-lg">door_open</span>
+<span>Enter Waiting Room</span>
+</button>
+</div>
+<!-- 2-Column Responsive Event Mosaic -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Event Card 1: The Weeknd -->
+<div class="group bg-surface-container-low hover:bg-surface-container transition-all duration-200 rounded-xl overflow-hidden shadow-md flex flex-col cursor-pointer">
+<div class="relative h-56 w-full overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Massive packed stadium concert at night with intense electric cyan spotlights, smoke effects, and a glowing futuristic circular moon stage with thousands of cheering fans holding synchronized LED wristbands, high production value cinematic concert photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjW9kp8V4i0vbcSzIkAd0r3OPTk-OPSrmOq0G3eMjOFc1uotzvfsigRrSVu0cdMQ9fqueKysJQCJvIDY57jTTrE_MJY4rM2a4zGeVsa_I2O-to5UaqgL9KhC6ZM4tyYcuaMEWR7DcURmMCGMbUL73csL7HUuezQLCPDXCJa47bJsTF53nYMG8YJ0SBV71kw2YCfcK2oYgpZdOFgKQf6WBbSTlf1dT9NCe-Kj9t3w"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/20 to-transparent"></div>
+<!-- Date Badge -->
+<div class="absolute top-space-md left-space-md bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1.5 rounded-lg flex flex-col items-center">
+<span class="font-label-code text-label-code text-secondary-fixed-dim uppercase">OCT</span>
+<span class="font-label-numeric text-label-numeric text-on-surface leading-none">24</span>
+</div>
+<!-- Status Pill -->
+<div class="absolute top-space-md right-space-md bg-primary-container text-on-primary-container px-2.5 py-1 rounded-full font-label-code text-label-code flex items-center gap-1 shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span> Presale Live
+              </div>
+<div class="absolute bottom-space-md left-space-md right-space-md flex items-end justify-between">
+<div>
+<span class="font-label-code text-label-code text-secondary-fixed-dim uppercase tracking-wider">World Tour 2025</span>
+<h3 class="font-headline-md text-headline-md text-on-surface drop-shadow-md">THE WEEKND</h3>
+</div>
+<div class="text-right">
+<span class="font-body-sm text-body-sm text-on-surface-variant block">From</span>
+<span class="font-label-numeric text-label-numeric text-secondary-fixed-dim">$125</span>
+</div>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm flex-1 justify-between bg-surface-container-low">
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-outline">location_on</span>
+                  Crypto.com Arena · Los Angeles
+                </span>
+<span class="text-tertiary font-medium">842 fans in queue</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-code text-label-code text-outline uppercase">Sec 101-119 · Floor GA</span>
+<button class="px-space-md py-1.5 bg-primary-container hover:bg-inverse-primary text-on-primary-container rounded-lg font-body-md text-body-md font-semibold transition-colors" type="button">
+                  Join Queue
+                </button>
+</div>
+</div>
+</div>
+<!-- Event Card 2: Lakers vs Warriors -->
+<div class="group bg-surface-container-low hover:bg-surface-container transition-all duration-200 rounded-xl overflow-hidden shadow-md flex flex-col cursor-pointer">
+<div class="relative h-56 w-full overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Championship NBA basketball match action shot at center court, electric arena floodlights illuminating gold and purple uniforms, hardwood floor reflections, crisp sports arena atmosphere with full stands blurred in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuApxwjhnN183_O-E5jh6-XISVdziON6bKKZUXRHPf4w_r1_dsd2RBD62td1tuqU3rlsnwTF4eMG6_d3ZPuMhArBYIxFPh5ecUZ1qjzDIogRdBDNQHXaUfkVmKxe1ER92sdQnMmFRcX0orYGZivzCfxQaCvMScaGlcSNuEN1oMvfcCJUSvjGlfXJ1QXRLlrvBvjSJ9DRlPbZp94lz4CZyt_wzCaTkPgc4j3mUFpddw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/20 to-transparent"></div>
+<div class="absolute top-space-md left-space-md bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1.5 rounded-lg flex flex-col items-center">
+<span class="font-label-code text-label-code text-primary uppercase">NOV</span>
+<span class="font-label-numeric text-label-numeric text-on-surface leading-none">02</span>
+</div>
+<div class="absolute top-space-md right-space-md bg-error-container text-on-error-container px-2.5 py-1 rounded-full font-label-code text-label-code flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-xs">local_fire_department</span> Almost Sold Out
+              </div>
+<div class="absolute bottom-space-md left-space-md right-space-md flex items-end justify-between">
+<div>
+<span class="font-label-code text-label-code text-primary uppercase tracking-wider">Western Conference Clash</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface drop-shadow-md">LAKERS vs WARRIORS</h3>
+</div>
+<div class="text-right">
+<span class="font-body-sm text-body-sm text-on-surface-variant block">From</span>
+<span class="font-label-numeric text-label-numeric text-on-surface">$168</span>
+</div>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm flex-1 justify-between bg-surface-container-low">
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-outline">stadium</span>
+                  Crypto.com Arena · Court Level
+                </span>
+<span class="text-error font-medium">9 seats remaining</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-code text-label-code text-outline uppercase">Verified Resale</span>
+<button class="px-space-md py-1.5 bg-surface-container-highest hover:bg-surface-bright text-on-surface rounded-lg font-body-md text-body-md font-semibold transition-colors" type="button">
+                  Find Seats
+                </button>
+</div>
+</div>
+</div>
+<!-- Event Card 3: Dua Lipa -->
+<div class="group bg-surface-container-low hover:bg-surface-container transition-all duration-200 rounded-xl overflow-hidden shadow-md flex flex-col cursor-pointer">
+<div class="relative h-56 w-full overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Futuristic electro pop concert live performance, female pop star vocalist in holographic stage attire under deep indigo, magenta, and cyan laser beams, huge LED arena background, high energy dancing crowd." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGRIzr9brCA6pvVvb6Pap49xKk7aOGDGOGYuQLLu2IMXQ8tIQrB8FKwAWMWRQDpbzUERhrQn0NsjJIFmHA3U2h3rDstm1kO5A7t-YCjq31DxfJRmjIv-9QBHUP0cxmb16jO0ZAkl8wxn3c7p4d1UDSSY5n_NCRIJXxcYIRH63dLe3RWkaigsWWAi_jAbtVVujY5rouBNu1Rorde97vZqdEfJeYo8lYfQiyuPbdcg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/20 to-transparent"></div>
+<div class="absolute top-space-md left-space-md bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1.5 rounded-lg flex flex-col items-center">
+<span class="font-label-code text-label-code text-secondary uppercase">NOV</span>
+<span class="font-label-numeric text-label-numeric text-on-surface leading-none">14</span>
+</div>
+<div class="absolute top-space-md right-space-md bg-surface-container-highest/80 backdrop-blur-md text-secondary-fixed-dim px-2.5 py-1 rounded-full font-label-code text-label-code flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">verified</span> Resale Verified
+              </div>
+<div class="absolute bottom-space-md left-space-md right-space-md flex items-end justify-between">
+<div>
+<span class="font-label-code text-label-code text-secondary uppercase tracking-wider">Radical Optimism Tour</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface drop-shadow-md">DUA LIPA</h3>
+</div>
+<div class="text-right">
+<span class="font-body-sm text-body-sm text-on-surface-variant block">From</span>
+<span class="font-label-numeric text-label-numeric text-on-surface">$94</span>
+</div>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm flex-1 justify-between bg-surface-container-low">
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-outline">location_on</span>
+                  Kia Forum · Inglewood, CA
+                </span>
+<span class="text-on-surface-variant">Instant Digital Pass</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-code text-label-code text-outline uppercase">Lower Bowl &amp; Club</span>
+<button class="px-space-md py-1.5 bg-surface-container-highest hover:bg-surface-bright text-on-surface rounded-lg font-body-md text-body-md font-semibold transition-colors" type="button">
+                  Select Tickets
+                </button>
+</div>
+</div>
+</div>
+<!-- Event Card 4: Dave Chappelle -->
+<div class="group bg-surface-container-low hover:bg-surface-container transition-all duration-200 rounded-xl overflow-hidden shadow-md flex flex-col cursor-pointer">
+<div class="relative h-56 w-full overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Arena comedy special stage setup, single comedian figure with vintage microphone on stand illuminated by a sharp solitary warm white follow-spot in a massive dark amphitheater filled with silhouetted audience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6n3-RhGqOxe8qWFOiTygtFHrVXbTp_N8tpPz4FrJa-Ikzla8RAmtWDPjEIAaLJmZ9sw0COZQ8AZGm_DQjH4oB_U7J6YGVIO_QShGl7IZshugMBf211EmQBeGfDQ-d3348BOl-tr2wZgbSWcAlfW1bGM4ISLSFA3Psuu5C1DNCW8HHobB7Epzo24oXlvtpgMXQV0jPIdsQKDIMZOt3BzB-eNEVQbczrgxA26QZtw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-surface-container-low/20 to-transparent"></div>
+<div class="absolute top-space-md left-space-md bg-surface-container-lowest/90 backdrop-blur-md px-3 py-1.5 rounded-lg flex flex-col items-center">
+<span class="font-label-code text-label-code text-tertiary uppercase">DEC</span>
+<span class="font-label-numeric text-label-numeric text-on-surface leading-none">05</span>
+</div>
+<div class="absolute top-space-md right-space-md bg-tertiary-container/80 text-on-tertiary-container px-2.5 py-1 rounded-full font-label-code text-label-code flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-xs">diamond</span> VIP Lounge Included
+              </div>
+<div class="absolute bottom-space-md left-space-md right-space-md flex items-end justify-between">
+<div>
+<span class="font-label-code text-label-code text-tertiary uppercase tracking-wider">Live in Arena</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface drop-shadow-md">DAVE CHAPPELLE</h3>
+</div>
+<div class="text-right">
+<span class="font-body-sm text-body-sm text-on-surface-variant block">From</span>
+<span class="font-label-numeric text-label-numeric text-tertiary-fixed-dim">$240 VIP</span>
+</div>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm flex-1 justify-between bg-surface-container-low">
+<div class="flex items-center justify-between text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-outline">location_on</span>
+                  Hollywood Bowl · Los Angeles
+                </span>
+<span class="text-tertiary-fixed font-medium">Yondr Pouch Venue</span>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-code text-label-code text-outline uppercase">Box Seats &amp; Terrace</span>
+<button class="px-space-md py-1.5 bg-surface-container-highest hover:bg-surface-bright text-on-surface rounded-lg font-body-md text-body-md font-semibold transition-colors" type="button">
+                  View Packages
+                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Venue Micro-Overview & Transit Signal -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col md:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">directions_transit</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Pico Metro &amp; LA Live Express Lanes</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Real-time gate arrival advisory: Security lanes clear in under 4 minutes with ArenaPass QR.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="px-space-sm py-1 bg-surface-container-high rounded text-secondary-fixed-dim font-label-code text-label-code">GATE B: NORMAL FLOW</span>
+<span class="px-space-sm py-1 bg-surface-container-high rounded text-tertiary font-label-code text-label-code">VIP TUNNEL: OPEN</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Sticky Presale Waiting Room Card (4 Columns) -->
+<div class="xl:col-span-4 sticky top-24 flex flex-col gap-space-md">
+<!-- Waiting Room Card Deck -->
+<div class="bg-surface-container-low rounded-xl shadow-xl overflow-hidden relative">
+<!-- Upper Header Area -->
+<div class="p-space-md bg-surface-container-high relative">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/20 text-secondary-fixed-dim font-label-code text-label-code">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed-dim animate-pulse"></span>
+                ACTIVE WAITING ROOM
+              </span>
+<span class="font-label-code text-label-code text-outline">SECURE PROTOCOL V3.8</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">THE WEEKND: World Tour</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Chase Cardholder &amp; Artist Fan Club Presale</p>
+</div>
+<!-- Main Status Body -->
+<div class="p-space-md flex flex-col gap-space-md">
+<!-- Dynamic Position Cluster -->
+<div class="bg-surface-container-lowest p-space-md rounded-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Your Queue Position</span>
+<span class="px-2 py-0.5 rounded bg-primary-container text-on-primary-container font-label-code text-label-code font-bold">RESERVED</span>
+</div>
+<div class="flex items-baseline justify-between">
+<span class="font-headline-lg text-headline-lg text-secondary-fixed-dim tracking-tight">#1,428</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Est. wait: <strong class="text-on-surface">~3 mins</strong></span>
+</div>
+<!-- Animated Progress Bar -->
+<div class="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden mt-1">
+<div class="h-full bg-gradient-to-r from-primary-container to-secondary-fixed-dim transition-all duration-700 ease-out" id="queueProgressBar" style="width: 68%;"></div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-secondary-fixed-dim">group</span>
+                  People ahead of you:
+                </span>
+<span class="font-headline-sm text-headline-sm text-on-surface" id="peopleAheadCount">842</span>
+</div>
+</div>
+<!-- Seat Lock Unlock Form -->
+<div class="flex flex-col gap-space-xs">
+<label class="font-body-sm text-body-sm font-medium text-on-surface-variant flex items-center justify-between" for="presaleCodeInput">
+<span>Enter Presale Code</span>
+<span class="text-secondary-fixed-dim font-label-code text-label-code cursor-pointer hover:underline">Where is my code?</span>
+</label>
+<div class="flex gap-space-xs">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-3 text-outline text-lg">key</span>
+<input class="w-full h-11 pl-10 pr-3 bg-surface-container-lowest text-on-surface font-headline-sm text-headline-sm tracking-wider uppercase rounded-lg focus:outline-none focus:ring-1 focus:ring-primary shadow-inner" id="presaleCodeInput" type="text" value="CHASE2025"/>
+</div>
+<button class="h-11 px-space-md bg-primary-container hover:bg-inverse-primary text-on-primary-container font-body-md text-body-md font-bold rounded-lg transition-all flex items-center gap-1 shrink-0" id="unlockSeatsBtn" type="button">
+<span>Unlock</span>
+<span class="material-symbols-outlined text-sm">lock_open</span>
+</button>
+</div>
+<span class="font-body-sm text-body-sm text-secondary-fixed-dim flex items-center gap-1 mt-1">
+<span class="material-symbols-outlined text-sm">check_circle</span> Code verified: 4 Tickets Max Allotment
+              </span>
+</div>
+<!-- Safety Notice Box -->
+<div class="bg-surface-container-high/60 p-space-sm rounded-lg flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-tertiary text-lg shrink-0 mt-0.5">warning</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+<strong class="text-on-surface">Do not refresh this screen.</strong> Your place in line is dynamically tied to your browser session. When your turn arrives, you will have 10:00 to pick seats.
+              </p>
+</div>
+<!-- Interactive Direct Audio Cue Preview -->
+<div class="flex items-center justify-between bg-surface-container-lowest p-space-sm rounded-lg">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary-fixed-dim text-lg">volume_up</span>
+<span class="font-body-sm text-body-sm text-on-surface">Queue Bell Notification</span>
+</div>
+<button class="px-2.5 py-1 bg-surface-container-high text-on-surface-variant hover:text-on-surface rounded font-label-code text-label-code" id="toggleChime" type="button">
+                ENABLED
+              </button>
+</div>
+</div>
+<!-- Bottom Footer -->
+<div class="p-space-md bg-surface-container-lowest/80 flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-outline">Session ID: 94A-882-C2</span>
+<div class="flex items-center gap-1 text-secondary-fixed-dim font-label-code text-label-code">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim"></span> SYNCED
+            </div>
+</div>
+</div>
+<!-- Venue Seating Chart Quick Preview Pill -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary-fixed-dim">map</span>
+<div>
+<h5 class="font-headline-sm text-headline-sm text-on-surface">Crypto.com Arena Map</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Stage End Setup · Lower 100s, Suites &amp; GA Floor</p>
+</div>
+</div>
+<button class="px-space-sm py-1.5 bg-surface-container-high hover:bg-surface-container-highest text-on-surface rounded font-body-sm text-body-sm font-semibold transition-colors" type="button">
+            Preview
+          </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Dedicated Modal Overlay: Full Screen Queue Waiting Room Overlay (Hidden by Default, Triggerable) -->
+<div class="fixed inset-0 z-50 bg-surface-container-lowest/90 backdrop-blur-md hidden items-center justify-center p-space-md" id="queueModalOverlay">
+<div class="w-full max-w-xl bg-surface-container-low rounded-xl shadow-2xl overflow-hidden relative">
+<!-- Top Neon Border Accent -->
+<div class="h-1 w-full bg-gradient-to-r from-primary-container via-secondary-fixed-dim to-primary-container"></div>
+<div class="p-space-lg flex flex-col gap-space-md">
+<!-- Modal Top Bar -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/20 text-secondary-fixed-dim font-label-code text-label-code uppercase tracking-wider">
+              OFFICIAL ARENAPASS QUEUE
+            </span>
+</div>
+<button class="w-8 h-8 rounded-lg bg-surface-container-high hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" id="closeQueueModalBtn" type="button">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+<div>
+<span class="font-label-code text-label-code text-secondary-fixed-dim">CRYPTO.COM ARENA · OCT 24, 2025</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-0.5">THE WEEKND: World Tour</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">You are in line · Queue Number #1,428</p>
+</div>
+<!-- Big Metric Callout -->
+<div class="grid grid-cols-2 gap-space-md bg-surface-container-lowest p-space-md rounded-lg">
+<div>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">People Ahead of You</span>
+<span class="font-display-hero text-headline-lg text-secondary-fixed-dim">842</span>
+</div>
+<div>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Estimated Wait</span>
+<span class="font-display-hero text-headline-lg text-on-surface">~3 mins</span>
+</div>
+</div>
+<!-- Live Queue Flow Visual Indicator -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex justify-between text-on-surface-variant font-label-code text-label-code">
+<span>QUEUE VERIFIED</span>
+<span>DOORS RELEASING</span>
+<span>PURCHASE GATE</span>
+</div>
+<div class="w-full bg-surface-container-high h-3 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary-container to-secondary-container w-3/4 rounded-full animate-pulse"></div>
+</div>
+</div>
+<!-- Presale Code Box inside Modal -->
+<div class="p-space-md bg-surface-container rounded-lg flex flex-col gap-space-sm">
+<label class="font-body-sm text-body-sm font-semibold text-on-surface">Presale Access Validation</label>
+<div class="flex gap-space-sm">
+<input class="flex-1 bg-surface-container-lowest px-space-md py-2.5 rounded-lg text-on-surface font-headline-sm text-headline-sm uppercase tracking-wider" readonly="" type="text" value="CHASE2025"/>
+<button class="px-space-md py-2.5 bg-primary-container text-on-primary-container font-headline-sm text-body-md rounded-lg hover:bg-inverse-primary transition-colors" type="button">
+              Applied
+            </button>
+</div>
+<span class="font-body-sm text-body-sm text-secondary-fixed-dim flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">lock_open</span> Code unlocks Tier 1 Club and Floor Presale inventory
+          </span>
+</div>
+<!-- Safety Notice -->
+<div class="flex items-center gap-space-md bg-surface-container-lowest p-space-sm rounded-lg text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-secondary-fixed-dim">shield</span>
+<span>Do not refresh or open multiple windows. Multiple tabs will forfeit your queue slot.</span>
+</div>
+<button class="w-full py-space-sm bg-surface-container-high hover:bg-surface-container-highest text-on-surface rounded-lg font-headline-sm text-headline-sm transition-colors" id="modalDismissDoneBtn" type="button">
+          Keep Queue in Background
+        </button>
+</div>
+</div>
+</div>
+<script>
+    // Lightweight interactivity for Waiting Room simulation
+    (function initQueueSimulator() {
+      const modal = document.getElementById('queueModalOverlay');
+      const openBtn = document.getElementById('openQueueModalBtn');
+      const closeBtn = document.getElementById('closeQueueModalBtn');
+      const dismissBtn = document.getElementById('modalDismissDoneBtn');
+      const peopleAhead = document.getElementById('peopleAheadCount');
+      const progressBar = document.getElementById('queueProgressBar');
+      const unlockBtn = document.getElementById('unlockSeatsBtn');
+      const presaleInput = document.getElementById('presaleCodeInput');
+      const chimeToggle = document.getElementById('toggleChime');
+
+      function openModal() {
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      }
+
+      function closeModal() {
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      }
+
+      if (openBtn) openBtn.addEventListener('click', openModal);
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (dismissBtn) dismissBtn.addEventListener('click', closeModal);
+
+      // Simulated Queue Tick Down
+      let count = 842;
+      let progress = 68;
+      setInterval(() => {
+        if (count > 12) {
+          count -= Math.floor(Math.random() * 4) + 1;
+          if (peopleAhead) peopleAhead.textContent = count;
+          
+          if (progress < 96) {
+            progress += 0.3;
+            if (progressBar) progressBar.style.width = progress + '%';
+          }
+        }
+      }, 3500);
+
+      // Presale Code Unlock Feedback
+      if (unlockBtn && presaleInput) {
+        unlockBtn.addEventListener('click', () => {
+          const val = presaleInput.value.trim().toUpperCase();
+          if (val.length > 0) {
+            unlockBtn.innerHTML = '<span>Verified</span><span class="material-symbols-outlined text-sm">check</span>';
+            unlockBtn.classList.remove('bg-primary-container');
+            unlockBtn.classList.add('bg-secondary-fixed-dim', 'text-on-secondary');
+            setTimeout(() => {
+              unlockBtn.innerHTML = '<span>Unlock</span><span class="material-symbols-outlined text-sm">lock_open</span>';
+              unlockBtn.classList.add('bg-primary-container');
+              unlockBtn.classList.remove('bg-secondary-fixed-dim', 'text-on-secondary');
+            }, 2500);
+          }
+        });
+      }
+
+      // Audio Bell Toggle
+      if (chimeToggle) {
+        chimeToggle.addEventListener('click', () => {
+          if (chimeToggle.textContent.trim() === 'ENABLED') {
+            chimeToggle.textContent = 'MUTED';
+            chimeToggle.classList.add('text-outline');
+          } else {
+            chimeToggle.textContent = 'ENABLED';
+            chimeToggle.classList.remove('text-outline');
+          }
+        });
+      }
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-lowest border-t border-outline-variant/20 pt-space-xl pb-space-lg"><div class="w-full px-margin-desktop"><div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg pb-space-xl border-b border-outline-variant/20"><div class="flex items-center gap-space-md bg-surface-container-low/50 p-space-md rounded-lg"><div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-secondary-fixed-dim shrink-0"><span class="material-symbols-outlined">verified_user</span></div><div><h4 class="font-headline-sm text-headline-sm text-on-surface">100% Buyer Verified</h4><p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Authentic tickets guaranteed for instant gate scan</p></div></div><div class="flex items-center gap-space-md bg-surface-container-low/50 p-space-md rounded-lg"><div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-primary shrink-0"><span class="material-symbols-outlined">security</span></div><div><h4 class="font-headline-sm text-headline-sm text-on-surface">FanProtect™ Guarantee</h4><p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Full refund coverage if an event is canceled or rescheduled</p></div></div><div class="flex items-center gap-space-md bg-surface-container-low/50 p-space-md rounded-lg"><div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-tertiary-fixed-dim shrink-0"><span class="material-symbols-outlined">stadium</span></div><div><h4 class="font-headline-sm text-headline-sm text-on-surface">Official Arena Partner</h4><p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Direct API seat locking with Crypto.com Arena and partners</p></div></div></div><div class="flex flex-col md:flex-row items-center justify-between gap-space-md pt-space-lg text-on-surface-variant font-body-sm text-body-sm"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm text-on-surface">ArenaPass</span><span>© 2025 ArenaPass Ticketing Operations Inc. All rights reserved.</span></div><div class="flex items-center gap-space-lg"><a class="hover:text-on-surface transition-colors" href="#">Privacy Policy</a><a class="hover:text-on-surface transition-colors" href="#">Terms of Purchase</a><a class="hover:text-on-surface transition-colors" href="#">Turnstile Security</a><a class="hover:text-on-surface transition-colors" href="#">Support Desk</a></div></div></div></footer></body></html>
