@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   ChevronDown,
   Clock,
+  RefreshCw,
   RotateCcw,
   SlidersHorizontal,
   Users,
@@ -11,6 +12,7 @@ interface DemoControlsBarProps {
   hasActiveHold: boolean;
   onSimulateLiveBuyer: () => void;
   onJumpTimerNearExpiry: () => void;
+  onTriggerFourHourSync: () => void;
   onResetDemoState: () => void;
 }
 
@@ -18,6 +20,7 @@ export const DemoControlsBar: React.FC<DemoControlsBarProps> = ({
   hasActiveHold,
   onSimulateLiveBuyer,
   onJumpTimerNearExpiry,
+  onTriggerFourHourSync,
   onResetDemoState,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -39,6 +42,15 @@ export const DemoControlsBar: React.FC<DemoControlsBarProps> = ({
               <ChevronDown className="w-4 h-4" />
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={onTriggerFourHourSync}
+            className="w-full h-9 px-3 rounded-lg bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-xs font-medium inline-flex items-center gap-2 transition-colors text-left"
+          >
+            <RefreshCw className="w-3.5 h-3.5 text-primary shrink-0" />
+            <span>Trigger 4-Hour Live Feed Sync</span>
+          </button>
 
           <button
             type="button"

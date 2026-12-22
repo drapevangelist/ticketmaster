@@ -6,13 +6,21 @@ import { EventDiscoveryView } from './components/EventDiscoveryView';
 import { MyTicketsView } from './components/MyTicketsView';
 import { Navbar } from './components/Navbar';
 import { SeatMapView } from './components/SeatMapView';
+import { TicketmasterLogo } from './components/TicketmasterLogo';
 import { WaitingRoomModal } from './components/WaitingRoomModal';
 import { createInitialEvents, createInitialTickets } from './data/seedData';
+import {
+  clearCachedLiveFeed,
+  FOUR_HOURS_MS,
+  readCachedLiveFeed,
+  syncLiveEventsAndSports,
+} from './services/liveEventsService';
 import {
   AppView,
   DeliveryMethod,
   EventCategory,
   EventItem,
+  LiveFeedMeta,
   Seat,
   TicketPass,
   ToastMessage,
@@ -21,7 +29,25 @@ import {
 const HOLD_DURATION_SECONDS = 300; // 05:00
 
 export default function App() {
-  const [events, setEvents] = useState<EventItem[]>(() => createInitialEvents());
+  const [events, setEvents] = useState<EventItem[]>(() => {
+    const cached = readCachedLiveFeed();
+    return cached?.events ?? createInitialEvents();
+  });
+  const [liveFeedMeta, setLiveFeedMeta] = useState<LiveFeedMeta>(() => {
+    const cached = readCachedLiveFeed();
+    if (cached) {
+      return { ...cached.meta, isSyncing: false };
+    }
+    const now = Date.now();
+    return {
+      lastUpdatedAt: now,
+      nextUpdateAt: now + FOUR_HOURS_MS,
+      source: 'fallback',
+      liveSportsCount: 0,
+      isSyncing: false,
+      cycleCount: 0,
+    };
+  });
   const [tickets, setTickets] = useState<TicketPass[]>(() => createInitialTickets());
   const [watchlistIds, setWatchlistIds] = useState<string[]>(['evt-weeknd']);
   const [currentView, setCurrentView] = useState<AppView>('discovery');
@@ -69,6 +95,95 @@ export default function App() {
     if (!selectedEvent) return [];
     return selectedEvent.venueMap.seats.filter((s) => s.status === 'held');
   }, [selectedEvent]);
+
+  // Live feed sync handler (preserves held, sold, and user resale seats)
+  const runLiveFeedSync = useCallback(
+    async (reason: 'auto' | 'manual') => {
+      setLiveFeedMeta((prev) => ({ ...prev, isSyncing: true }));
+      const payload = await syncLiveEventsAndSports(liveFeedMeta.cycleCount);
+
+      setEvents((prevEvents) => {
+        const preservedStates = new Map<
+          string,
+          Pick<Seat, 'status' | 'baseStatus' | 'ticketType' | 'price'>
+        >();
+        for (const evt of prevEvents) {
+          for (const s of evt.venueMap.seats) {
+            if (
+              s.status === 'held' ||
+              s.status === 'held-other' ||
+              s.status === 'resale'
+            ) {
+              preservedStates.set(s.id, {
+                status: s.status,
+                baseStatus: s.baseStatus,
+                ticketType: s.ticketType,
+                price: s.price,
+              });
+            }
+          }
+        }
+        const activeOwnedSeatIds = new Set(
+          tickets.filter((t) => t.status !== 'resale').map((t) => t.seatId)
+        );
+        return payload.events.map((evt) => ({
+          ...evt,
+          venueMap: {
+            ...evt.venueMap,
+            seats: evt.venueMap.seats.map((seat) => {
+              const saved = preservedStates.get(seat.id);
+              if (saved) return { ...seat, ...saved };
+              if (activeOwnedSeatIds.has(seat.id)) {
+                return { ...seat, status: 'sold' as const };
+              }
+              return seat;
+            }),
+          },
+        }));
+      });
+
+      setLiveFeedMeta({ ...payload.meta, isSyncing: false });
+
+      if (reason === 'manual') {
+        pushToast(
+          payload.meta.source === 'live' ? 'success' : 'info',
+          payload.meta.source === 'live'
+            ? 'Live Events & Sports Updated'
+            : 'Schedule Refreshed',
+          payload.meta.source === 'live'
+            ? `Synced ${payload.meta.liveSportsCount} upcoming NFL & NBA fixtures. Next auto-update in 4h.`
+            : 'Using cached schedule. Next automatic sync in 4h.'
+        );
+      } else if (payload.meta.source === 'live') {
+        pushToast(
+          'info',
+          'Schedule Synced (4-Hour Cycle)',
+          `Loaded ${payload.meta.liveSportsCount} live NFL & NBA fixtures.`
+        );
+      }
+    },
+    [liveFeedMeta.cycleCount, pushToast, tickets]
+  );
+
+  // Initial sync if cache is missing or older than 4 hours
+  useEffect(() => {
+    const cached = readCachedLiveFeed();
+    if (!cached || Date.now() >= cached.meta.nextUpdateAt) {
+      void runLiveFeedSync('auto');
+    }
+    // Intentionally run once on mount to avoid looping on cycleCount changes
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Periodic check so open tabs auto-refresh every 4 hours on schedule
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      if (!liveFeedMeta.isSyncing && Date.now() >= liveFeedMeta.nextUpdateAt) {
+        void runLiveFeedSync('auto');
+      }
+    }, 30000);
+    return () => window.clearInterval(intervalId);
+  }, [liveFeedMeta.isSyncing, liveFeedMeta.nextUpdateAt, runLiveFeedSync]);
 
   // Live Waiting Room Queue Simulation
   useEffect(() => {
@@ -579,7 +694,17 @@ export default function App() {
   };
 
   const handleResetDemoState = () => {
+    clearCachedLiveFeed();
     setEvents(createInitialEvents());
+    const now = Date.now();
+    setLiveFeedMeta({
+      lastUpdatedAt: now,
+      nextUpdateAt: now + FOUR_HOURS_MS,
+      source: 'fallback',
+      liveSportsCount: 0,
+      isSyncing: false,
+      cycleCount: 0,
+    });
     setTickets(createInitialTickets());
     setWatchlistIds(['evt-weeknd']);
     setActiveCategory('All');
@@ -619,6 +744,8 @@ export default function App() {
             peopleAhead={peopleAhead}
             queueProgressPct={queueProgressPct}
             isPresaleUnlocked={isPresaleUnlocked}
+            liveFeedMeta={liveFeedMeta}
+            onRefreshFeed={() => void runLiveFeedSync('manual')}
             onSelectCategory={setActiveCategory}
             onToggleWatchlist={handleToggleWatchlist}
             onSelectEvent={handleSelectEvent}
@@ -717,8 +844,8 @@ export default function App() {
           </div>
 
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-on-surface-variant">
-            <span>Ticketmaster · Live Event Ticketing</span>
-            <span>© 2026 Ticketmaster Ticketing. Simulated checkout preview.</span>
+            <TicketmasterLogo className="scale-90 origin-left" />
+            <span>© 2026 Ticketmaster Ticketing · Auto-syncs every 4 hours.</span>
           </div>
         </div>
       </footer>
@@ -772,6 +899,7 @@ export default function App() {
         hasActiveHold={heldSeats.length > 0}
         onSimulateLiveBuyer={handleSimulateLiveBuyer}
         onJumpTimerNearExpiry={handleJumpTimerNearExpiry}
+        onTriggerFourHourSync={() => void runLiveFeedSync('manual')}
         onResetDemoState={handleResetDemoState}
       />
     </div>

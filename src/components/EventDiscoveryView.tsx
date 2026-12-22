@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Calendar,
   CheckCircle2,
@@ -8,11 +8,16 @@ import {
   LockOpen,
   MapPin,
   Radio,
+  RefreshCw,
   Search,
   Sparkles,
   Users,
 } from 'lucide-react';
-import { EventCategory, EventItem } from '../types/ticketing';
+import {
+  formatRelativeTime,
+  formatTimeUntil,
+} from '../services/liveEventsService';
+import { EventCategory, EventItem, LiveFeedMeta } from '../types/ticketing';
 
 interface EventDiscoveryViewProps {
   events: EventItem[];
@@ -22,6 +27,8 @@ interface EventDiscoveryViewProps {
   peopleAhead: number;
   queueProgressPct: number;
   isPresaleUnlocked: boolean;
+  liveFeedMeta: LiveFeedMeta;
+  onRefreshFeed: () => void;
   onSelectCategory: (cat: 'All' | EventCategory) => void;
   onToggleWatchlist: (eventId: string) => void;
   onSelectEvent: (event: EventItem) => void;
@@ -37,6 +44,8 @@ export const EventDiscoveryView: React.FC<EventDiscoveryViewProps> = ({
   peopleAhead,
   queueProgressPct,
   isPresaleUnlocked,
+  liveFeedMeta,
+  onRefreshFeed,
   onSelectCategory,
   onToggleWatchlist,
   onSelectEvent,
@@ -45,14 +54,21 @@ export const EventDiscoveryView: React.FC<EventDiscoveryViewProps> = ({
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCity, setSelectedCity] = useState<string>('All Cities');
-  const [selectedDate, setSelectedDate] = useState<'All' | 'Oct-Nov' | 'Dec'>(
-    'All'
-  );
+  const [selectedDate, setSelectedDate] = useState<
+    'All' | 'This Week' | 'Next 30 Days' | 'Later'
+  >('All');
   const [watchlistOnly, setWatchlistOnly] = useState(false);
   const [nflOnly, setNflOnly] = useState(false);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
   const [inlineCode, setInlineCode] = useState('');
   const [inlineCodeError, setInlineCodeError] = useState('');
+  const [, setTick] = useState(0);
+
+  // Re-render relative timestamps every 15s while on Discovery view
+  useEffect(() => {
+    const id = window.setInterval(() => setTick((n) => n + 1), 15000);
+    return () => window.clearInterval(id);
+  }, []);
 
   const featuredEvent = useMemo(
     () => events.find((e) => e.isHighDemand) ?? events[0],
@@ -161,13 +177,20 @@ export const EventDiscoveryView: React.FC<EventDiscoveryViewProps> = ({
                 aria-label="Filter by date"
                 value={selectedDate}
                 onChange={(e) =>
-                  setSelectedDate(e.target.value as 'All' | 'Oct-Nov' | 'Dec')
+                  setSelectedDate(
+                    e.target.value as
+                      | 'All'
+                      | 'This Week'
+                      | 'Next 30 Days'
+                      | 'Later'
+                  )
                 }
                 className="h-10 pl-9 pr-8 bg-surface-container-high border border-outline-variant/30 rounded-lg text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
               >
                 <option value="All">All Dates</option>
-                <option value="Oct-Nov">Oct – Nov 2026</option>
-                <option value="Dec">Dec 2026</option>
+                <option value="This Week">This Week</option>
+                <option value="Next 30 Days">Next 30 Days</option>
+                <option value="Later">Later</option>
               </select>
             </div>
 
@@ -242,10 +265,33 @@ export const EventDiscoveryView: React.FC<EventDiscoveryViewProps> = ({
             </button>
           </div>
 
-          <p className="text-xs text-on-surface-variant tabular-nums">
-            Showing <span className="text-on-surface font-semibold">{filteredEvents.length}</span> of{' '}
-            {events.length} live events
-          </p>
+          <div className="flex flex-wrap items-center gap-3 text-xs text-on-surface-variant tabular-nums">
+            <span>
+              <strong className="text-on-surface font-semibold">
+                {liveFeedMeta.source === 'live'
+                  ? `Live Feed (${liveFeedMeta.liveSportsCount} games)`
+                  : 'Scheduled Feed'}
+              </strong>{' '}
+              · Updated {formatRelativeTime(liveFeedMeta.lastUpdatedAt)} · Auto-updates every 4h (next in{' '}
+              <span className="font-mono text-secondary-fixed-dim">
+                {formatTimeUntil(liveFeedMeta.nextUpdateAt)}
+              </span>
+              )
+            </span>
+            <button
+              type="button"
+              onClick={onRefreshFeed}
+              disabled={liveFeedMeta.isSyncing}
+              className="h-8 px-2.5 rounded-md bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-medium inline-flex items-center gap-1.5 whitespace-nowrap transition-colors disabled:opacity-60"
+            >
+              <RefreshCw
+                className={`w-3.5 h-3.5 text-secondary-fixed-dim ${
+                  liveFeedMeta.isSyncing ? 'animate-spin' : ''
+                }`}
+              />
+              <span>{liveFeedMeta.isSyncing ? 'Syncing…' : 'Refresh Now'}</span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -402,6 +448,66 @@ export const EventDiscoveryView: React.FC<EventDiscoveryViewProps> = ({
                               letterSpacing="1.5"
                             >
                               NFL
+                            </text>
+                          </svg>
+                        </div>
+                      ) : event.leagueLabel === 'NBA' ? (
+                        <div className="relative w-full h-full bg-[#0d1117] overflow-hidden">
+                          <div
+                            className="absolute inset-0 opacity-85"
+                            style={{
+                              background: `linear-gradient(125deg, ${
+                                event.matchupColors?.[0] ?? '#026CDF'
+                              } 0%, #121318 48%, ${
+                                event.matchupColors?.[1] ?? '#ffba20'
+                              } 100%)`,
+                            }}
+                          />
+                          <svg
+                            viewBox="0 0 400 200"
+                            className="relative w-full h-full opacity-55 group-hover:scale-105 transition-transform duration-300"
+                            aria-hidden="true"
+                          >
+                            <rect
+                              x="55"
+                              y="35"
+                              width="290"
+                              height="130"
+                              rx="8"
+                              fill="#261c12"
+                              fillOpacity="0.7"
+                              stroke="#ffba20"
+                              strokeOpacity="0.45"
+                              strokeWidth="1.5"
+                            />
+                            <line
+                              x1="200"
+                              y1="35"
+                              x2="200"
+                              y2="165"
+                              stroke="#ffba20"
+                              strokeOpacity="0.45"
+                              strokeWidth="1.5"
+                            />
+                            <circle
+                              cx="200"
+                              cy="100"
+                              r="22"
+                              fill="#0d0e13"
+                              fillOpacity="0.55"
+                              stroke="#ffba20"
+                              strokeOpacity="0.5"
+                            />
+                            <text
+                              x="200"
+                              y="105"
+                              textAnchor="middle"
+                              fill="#ffdea8"
+                              fontSize="12"
+                              fontWeight="800"
+                              letterSpacing="1.5"
+                            >
+                              NBA
                             </text>
                           </svg>
                         </div>

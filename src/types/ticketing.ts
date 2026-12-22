@@ -59,7 +59,10 @@ export interface EventItem {
   monthShort: string;
   dayNum: string;
   timeLabel: string;
-  dateBucket: 'Oct-Nov' | 'Dec';
+  dateBucket: 'This Week' | 'Next 30 Days' | 'Later';
+  kickOffIso?: string;
+  isLiveSynced?: boolean;
+  homeAwayAbbr?: [string, string];
   venue: string;
   city: string;
   startingPrice: number;
@@ -72,6 +75,15 @@ export interface EventItem {
   imageUrl: string;
   imageFallbackGradient: string;
   venueMap: VenueMapData;
+}
+
+export interface LiveFeedMeta {
+  lastUpdatedAt: number;
+  nextUpdateAt: number;
+  source: 'live' | 'fallback';
+  liveSportsCount: number;
+  isSyncing: boolean;
+  cycleCount: number;
 }
 
 export type DeliveryMethod = 'mobile' | 'willcall';

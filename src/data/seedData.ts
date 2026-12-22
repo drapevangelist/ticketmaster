@@ -125,7 +125,7 @@ function buildSectionSeats(
   return { seats, meta };
 }
 
-function buildVenueMap(
+export function buildVenueMap(
   eventId: string,
   layoutType: VenueLayoutType,
   venueName: string,
@@ -617,17 +617,30 @@ export function createInitialEvents(): EventItem[] {
     'END-W-B-3',
   ]);
 
+  const formatUpcoming = (daysAhead: number, timeLabel: string) => {
+    const d = new Date(Date.now() + daysAhead * 24 * 60 * 60 * 1000);
+    const monthShort = d
+      .toLocaleDateString('en-US', { month: 'short' })
+      .toUpperCase();
+    const dayNum = String(d.getDate()).padStart(2, '0');
+    const dateLabel = d.toLocaleDateString('en-US', {
+      weekday: 'short',
+      month: 'short',
+      day: '2-digit',
+      year: 'numeric',
+    });
+    const dateBucket: EventItem['dateBucket'] =
+      daysAhead <= 7 ? 'This Week' : daysAhead <= 30 ? 'Next 30 Days' : 'Later';
+    return { dateLabel, monthShort, dayNum, timeLabel, dateBucket, kickOffIso: d.toISOString() };
+  };
+
   return [
     {
       id: 'evt-weeknd',
       title: 'THE WEEKND',
       subtitle: 'After Hours Til Dawn · High-Demand Presale Tour',
       category: 'Concerts',
-      dateLabel: 'Fri, Oct 24, 2026',
-      monthShort: 'OCT',
-      dayNum: '24',
-      timeLabel: '7:30 PM',
-      dateBucket: 'Oct-Nov',
+      ...formatUpcoming(5, '7:30 PM'),
       venue: 'Crypto.com Arena',
       city: 'Los Angeles, CA',
       startingPrice: 125,
@@ -653,15 +666,12 @@ export function createInitialEvents(): EventItem[] {
     {
       id: 'evt-rams-49ers',
       title: 'RAMS vs 49ERS',
-      subtitle: 'NFL Week 10 · NFC West Divisional Matchup',
+      subtitle: 'NFL · NFC West Divisional Matchup',
       category: 'Sports',
       leagueLabel: 'NFL',
       matchupColors: ['#003594', '#AA0000'],
-      dateLabel: 'Sun, Nov 08, 2026',
-      monthShort: 'NOV',
-      dayNum: '08',
-      timeLabel: '1:25 PM',
-      dateBucket: 'Oct-Nov',
+      homeAwayAbbr: ['SF', 'LAR'],
+      ...formatUpcoming(3, '1:25 PM'),
       venue: 'SoFi Stadium',
       city: 'Inglewood, CA',
       startingPrice: 145,
@@ -684,15 +694,12 @@ export function createInitialEvents(): EventItem[] {
     {
       id: 'evt-chiefs-bills',
       title: 'CHIEFS vs BILLS',
-      subtitle: 'NFL Week 12 · AFC Heavyweight Clash',
+      subtitle: 'NFL · AFC Heavyweight Clash',
       category: 'Sports',
       leagueLabel: 'NFL',
       matchupColors: ['#E31837', '#00338D'],
-      dateLabel: 'Sun, Nov 22, 2026',
-      monthShort: 'NOV',
-      dayNum: '22',
-      timeLabel: '4:25 PM',
-      dateBucket: 'Oct-Nov',
+      homeAwayAbbr: ['BUF', 'KC'],
+      ...formatUpcoming(6, '4:25 PM'),
       venue: 'GEHA Field at Arrowhead',
       city: 'Kansas City, MO',
       startingPrice: 189,
@@ -715,15 +722,12 @@ export function createInitialEvents(): EventItem[] {
     {
       id: 'evt-cowboys-eagles',
       title: 'COWBOYS vs EAGLES',
-      subtitle: 'NFL Week 15 · Sunday Night Football',
+      subtitle: 'NFL · Sunday Night Football',
       category: 'Sports',
       leagueLabel: 'NFL',
       matchupColors: ['#003594', '#004C54'],
-      dateLabel: 'Sun, Dec 13, 2026',
-      monthShort: 'DEC',
-      dayNum: '13',
-      timeLabel: '7:20 PM',
-      dateBucket: 'Dec',
+      homeAwayAbbr: ['PHI', 'DAL'],
+      ...formatUpcoming(10, '7:20 PM'),
       venue: 'AT&T Stadium',
       city: 'Arlington, TX',
       startingPrice: 162,
@@ -749,11 +753,7 @@ export function createInitialEvents(): EventItem[] {
       subtitle: 'Western Conference Rivalry · Arena Basketball',
       category: 'Sports',
       leagueLabel: 'NBA',
-      dateLabel: 'Mon, Nov 02, 2026',
-      monthShort: 'NOV',
-      dayNum: '02',
-      timeLabel: '7:00 PM',
-      dateBucket: 'Oct-Nov',
+      ...formatUpcoming(4, '7:00 PM'),
       venue: 'Crypto.com Arena',
       city: 'Los Angeles, CA',
       startingPrice: 168,
@@ -779,11 +779,7 @@ export function createInitialEvents(): EventItem[] {
       title: 'DUA LIPA',
       subtitle: 'Radical Optimism World Tour · Full Stadium Seating',
       category: 'Concerts',
-      dateLabel: 'Sat, Nov 14, 2026',
-      monthShort: 'NOV',
-      dayNum: '14',
-      timeLabel: '8:00 PM',
-      dateBucket: 'Oct-Nov',
+      ...formatUpcoming(14, '8:00 PM'),
       venue: 'Kia Forum',
       city: 'Inglewood, CA',
       startingPrice: 94,
@@ -809,11 +805,7 @@ export function createInitialEvents(): EventItem[] {
       title: 'DAVE CHAPPELLE',
       subtitle: 'Live in the Amphitheater · Comedy & Theater Special',
       category: 'Comedy',
-      dateLabel: 'Sat, Dec 05, 2026',
-      monthShort: 'DEC',
-      dayNum: '05',
-      timeLabel: '8:30 PM',
-      dateBucket: 'Dec',
+      ...formatUpcoming(34, '8:30 PM'),
       venue: 'SF Masonic Auditorium',
       city: 'San Francisco, CA',
       startingPrice: 145,

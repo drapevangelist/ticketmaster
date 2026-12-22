@@ -1,6 +1,7 @@
 import React from 'react';
 import { Ticket } from 'lucide-react';
 import { AppView, EventCategory } from '../types/ticketing';
+import { TicketmasterLogo } from './TicketmasterLogo';
 
 interface NavbarProps {
   currentView: AppView;
@@ -34,29 +35,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             onSelectCategory('All');
             onNavigate('discovery');
           }}
-          className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-lg"
+          aria-label="Ticketmaster Home"
+          className="flex items-center text-left whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-lg"
         >
-          <svg
-            width="28"
-            height="28"
-            viewBox="0 0 28 28"
-            fill="none"
-            aria-hidden="true"
-            className="shrink-0"
-          >
-            <rect width="28" height="28" rx="7" fill="#0066ff" />
-            <path
-              d="M7.5 19.5L14 7.5L20.5 19.5M10.2 15.5H17.8"
-              stroke="#f8f7ff"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <circle cx="14" cy="21" r="1.4" fill="#00daf3" />
-          </svg>
-          <span className="font-display text-xl font-extrabold tracking-tight text-on-surface lowercase">
-            ticketmaster
-          </span>
+          <TicketmasterLogo />
         </button>
 
         {/* Zone 2: Concise Navigation Links */}
