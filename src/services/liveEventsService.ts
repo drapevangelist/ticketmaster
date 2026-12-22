@@ -269,7 +269,25 @@ export function readCachedLiveFeed(): CachedFeedPayload | null {
     const raw = window.localStorage.getItem(FEED_CACHE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as CachedFeedPayload;
-    if (!Array.isArray(parsed.events) || !parsed.meta?.nextUpdateAt) {
+    if (
+      !Array.isArray(parsed.events) ||
+      parsed.events.length === 0 ||
+      typeof parsed.meta?.nextUpdateAt !== 'number' ||
+      typeof parsed.meta?.lastUpdatedAt !== 'number'
+    ) {
+      window.localStorage.removeItem(FEED_CACHE_KEY);
+      return null;
+    }
+    const allValid = parsed.events.every(
+      (evt) =>
+        evt &&
+        typeof evt.id === 'string' &&
+        typeof evt.title === 'string' &&
+        Array.isArray(evt.venueMap?.seats) &&
+        Array.isArray(evt.venueMap?.sections)
+    );
+    if (!allValid) {
+      window.localStorage.removeItem(FEED_CACHE_KEY);
       return null;
     }
     return parsed;
